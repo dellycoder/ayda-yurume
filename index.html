@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Ayda Yürüme Simülasyonu</title>
+<meta name="description" content="Gerçek fizik kurallarıyla Ay yüzeyinde yürüme, zıplama, LRV ile gezinti ve krater keşfi.">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js" } }
+</script>
+</head>
+<body>
+<canvas id="c"></canvas>
+
+<div id="visor"></div>
+
+<div id="loading">
+  <div class="box">
+    <h1>Ayda Yürüme</h1>
+    <p id="loadmsg">Ay yüzeyi oluşturuluyor…</p>
+    <div class="bar"><div id="loadbar"></div></div>
+  </div>
+</div>
+
+<div id="start" class="hidden">
+  <div class="box">
+    <h1>Ay Yüzeyi Simülasyonu</h1>
+    <p class="sub">Tüm hareketler gerçek fizik değerleriyle hesaplanır: 1.625 m/s² yerçekimi, hava yok, regolit sürtünmesi, 166 kg'lık astronot + giysi kütlesi.</p>
+    <div class="cols">
+      <div>
+        <h3>Yürüyüş</h3>
+        <p><kbd>W A S D</kbd> yürü · <kbd>Shift</kbd> seke seke koş</p>
+        <p><kbd>Boşluk</kbd> basılı tut → çömel, bırak → zıpla</p>
+        <p><kbd>Fare</kbd> etrafa bak · <kbd>Tekerlek</kbd> yakınlaştır</p>
+      </div>
+      <div>
+        <h3>Ay Aracı (LRV)</h3>
+        <p><kbd>E</kbd> araca bin / in</p>
+        <p><kbd>W/S</kbd> gaz · fren/geri · <kbd>A/D</kbd> direksiyon</p>
+        <p><kbd>Boşluk</kbd> fren · <kbd>R</kbd> devrilen aracı düzelt</p>
+      </div>
+      <div>
+        <h3>Deney</h3>
+        <p><kbd>G</kbd> Ay ↔ Dünya yerçekimi</p>
+        <p><kbd>F</kbd> uzay giysisi aç/kapa</p>
+        <p><kbd>V</kbd> kamera · <kbd>B</kbd> altın vizör · <kbd>H</kbd> yıldızlar</p>
+        <p><kbd>T/Y</kbd> Güneş yüksekliği · <kbd>M</kbd> harita · <kbd>I</kbd> fizik notları</p>
+      </div>
+    </div>
+    <button id="go">Ay'a adım at</button>
+  </div>
+</div>
+
+<div id="hud" class="hidden">
+  <div id="left">
+    <div id="tele" class="panel"></div>
+    <div id="jumpinfo" class="panel"></div>
+  </div>
+  <canvas id="mini" width="200" height="200"></canvas>
+  <div id="toast"></div>
+  <div id="hint"></div>
+  <div id="charge"><div id="chargebar"></div></div>
+</div>
+
+<div id="info" class="hidden">
+  <div class="box">
+    <button class="close" id="infoclose">×</button>
+    <h2>Simülasyondaki fizik</h2>
+    <div id="infocontent"></div>
+  </div>
+</div>
+
+<div id="touch" class="hidden">
+  <div id="stick"><div id="knob"></div></div>
+  <div id="tbtns">
+    <button data-k="jump">Zıpla</button>
+    <button data-k="run">Koş</button>
+    <button data-k="use">Araç</button>
+    <button data-k="cam">Kamera</button>
+  </div>
+</div>
+
+<script type="module" src="src/main.js"></script>
+</body>
+</html>

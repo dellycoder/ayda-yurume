@@ -1,0 +1,12 @@
+{
+  "name": "ayda-yurume",
+  "version": "1.0.0",
+  "description": "Gerçek fizik kurallarıyla Ay yüzeyinde yürüme, zıplama ve LRV ile gezinti simülasyonu",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "npx http-server -p 8080 -c-1 .",
+    "test": "node --import ./tests/setup.mjs --test tests/physics.test.mjs"
+  },
+  "license": "MIT"
+}
